@@ -1,60 +1,100 @@
 import 'package:flutter/material.dart';
 import 'package:technical_app/screans/home.dart';
 
-class LoginScreen extends StatelessWidget {
+class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
-  
-  get passWordController => null;
-  get emailController => null;
 
+  @override
+  State<LoginScreen> createState() => _LoginScreenState();
+}
 
-  setState(Null Function() param0) {
-    throw UnimplementedError();
-  }
+class _LoginScreenState extends State<LoginScreen> {
+
+  // Controllers for TextFields
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.grey[100],
       appBar: AppBar(
         title: const Text('Login'),
+        centerTitle: true,
       ),
       body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Image(image:AssetImage('assets/person.png',),
-              height: 100,),
-              SizedBox(height: 40,),
-              TextField(
-                controller: emailController,
-                decoration: InputDecoration(
-                  labelText: 'Username',
-                  border: OutlineInputBorder(
-                  )
-                ),
-              ),
-              SizedBox(height: 20,),
-              TextField(
-                controller: passWordController,
-                decoration: InputDecoration(
-                  labelText: 'Password',
-                  border:   OutlineInputBorder()
-                ),
-                obscureText: true,
-              ),
-              SizedBox(height: 20,),
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
 
-              ElevatedButton(
-                onPressed: () {
-                  Navigator.pushReplacement(
-                    context,
-                    MaterialPageRoute(builder: (_) => HomeScrean()),
-                  );
-                },
-                child: Text("Login"),
-              ),
-            ],
+                // Profile Image
+                Image.asset(
+                  'assets/person.png',
+                  height: 100,
+                ),
+
+                const SizedBox(height: 40),
+
+                // Username Field
+                TextField(
+                  controller: emailController,
+                  decoration: InputDecoration(
+                    labelText: 'Username',
+                    prefixIcon: const Icon(Icons.person),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                ),
+
+                const SizedBox(height: 20),
+
+                // Password Field
+                TextField(
+                  controller: passwordController,
+                  obscureText: true,
+                  decoration: InputDecoration(
+                    labelText: 'Password',
+                    prefixIcon: const Icon(Icons.lock),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                ),
+
+                const SizedBox(height: 30),
+
+                // Login Button
+                SizedBox(
+                  width: double.infinity,
+                  height: 50,
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    onPressed: () {
+                      Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const HomeScrean(),
+                        ),
+                      );
+                    },
+                    child: const Text(
+                      'Login',
+                      style: TextStyle(fontSize: 18),
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
+        ),
       ),
     );
   }
